@@ -15,6 +15,7 @@ entries are generated from Conventional Commit messages.
 - **ui:** drop the julienducrot.com link from connect
 - **ui:** add shortcutly to projects
 - **ui:** add sunday club and rewrite project descriptions
+- **content:** add three projects to the list
 
 ### Changed
 
@@ -43,9 +44,10 @@ entries are generated from Conventional Commit messages.
 - replace eslint and prettier with oxlint and oxfmt on bun
 - go hookless, drop husky, lint-staged, and commitlint
 - drop dead eslint directives and stale tooling comments
+- **seo:** replace the icons and og card with the brand pack (#3)
 
 ### Fixed
 
 - **content:** correct brand names and resync stale descriptions
 
-<!-- changelog:last-commit 5a0d28d60c1261019434bbf0780af10678f8a20e -->
+<!-- changelog:last-commit f401f302550e0e01ba1bdaa8bfa12ee9f01cef8d -->

@@ -46,6 +46,21 @@ export default function Page() {
               href="https://sundayclub.so"
               title="Sunday Club"
             />
+            <LinkRow
+              description="A shared gift list so nothing is given twice"
+              href="https://www.getwyw.co"
+              title="Get What You Want"
+            />
+            <LinkRow
+              description="Private issue triage for indie developers"
+              href="https://papercuts.so"
+              title="Papercuts"
+            />
+            <LinkRow
+              description="Apps worth installing on a new Mac"
+              href="https://whatshouldiinstall.com"
+              title="What Should I Install"
+            />
           </ul>
         </Section>
       </Reveal>
