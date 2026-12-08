@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "astro": "7.4.14",
-    "geist": "1.7.2",
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {

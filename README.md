@@ -45,6 +45,7 @@ Run `bun run lint`, `bun run typecheck`, and `bun run build` before considering 
 - `src/layouts` — the page shell with all head tags and the theme bootstrap
 - `src/components` — header, footer, sections, link rows, reveal animation, theme toggle
 - `src/styles` — global Tailwind styles
+- `src/assets/fonts` — Geist Sans and Mono variable fonts, with their SIL Open Font License
 - `public` — icons, share cards, `robots.txt` and `_headers`
 - `scripts` — changelog generator
 

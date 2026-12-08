@@ -1,3 +1,0 @@
-[install]
-# geist lists next as a peer dependency, which this site does not use.
-peer = false
