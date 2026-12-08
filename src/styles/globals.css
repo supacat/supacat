@@ -4,7 +4,37 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: GeistSans;
+  src: url("../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: GeistMono;
+  src: url("../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2")
+    format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+/* Arial with metrics adjusted to Geist, so the font swap does not shift layout. */
+@font-face {
+  font-family: "GeistSans Fallback";
+  src: local(Arial);
+  ascent-override: 94.56%;
+  descent-override: 27.76%;
+  line-gap-override: 0%;
+  size-adjust: 106.28%;
+}
+
 :root {
+  --font-geist-sans: "GeistSans", "GeistSans Fallback";
+  --font-geist-mono:
+    "GeistMono", ui-monospace, SFMono-Regular, Roboto Mono, Menlo, Monaco, Liberation Mono,
+    DejaVu Sans Mono, Courier New, monospace;
+
   --background: oklch(0.993 0.002 90);
   --foreground: oklch(0.15 0 0);
   --muted: oklch(0.968 0.003 90);
@@ -85,5 +115,18 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--reveal-index) * 0.08s) backwards;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }

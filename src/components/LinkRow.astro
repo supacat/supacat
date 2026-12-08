@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+}
+
+const { href, title, description } = Astro.props;
+const isHttp = href.startsWith("http");
+const isMailto = href.startsWith("mailto:");
+const rel = isHttp || isMailto ? "noopener" : undefined;
+const target = isHttp ? "_blank" : undefined;
+---
+
+<li>
+  <a
+    class="group -mx-4 flex items-start gap-3 rounded-lg px-4 py-3 transition-colors duration-150 hover:bg-card-hover focus-visible:bg-card-hover"
+    href={href}
+    rel={rel}
+    target={target}
+  >
+    <div class="flex flex-1 flex-col gap-y-0.5 text-sm">
+      <h3 class="font-medium text-foreground">{title}</h3>
+      <p class="text-muted-foreground">{description}</p>
+      {target === "_blank" && <span class="sr-only">(opens in new tab)</span>}
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right mt-0.5 size-[18px] shrink-0 -translate-x-0.5 text-muted-foreground opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+  </a>
+</li>
