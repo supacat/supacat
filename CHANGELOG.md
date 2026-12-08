@@ -49,5 +49,6 @@ entries are generated from Conventional Commit messages.
 ### Fixed
 
 - **content:** correct brand names and resync stale descriptions
+- **seo:** say what supacat is in the title and description
 
-<!-- changelog:last-commit f401f302550e0e01ba1bdaa8bfa12ee9f01cef8d -->
+<!-- changelog:last-commit 8d23e65d916246d28e302657a52f2e070c475e04 -->
