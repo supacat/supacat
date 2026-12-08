@@ -12,6 +12,7 @@ The site is fully static by permanent decision — no database, no auth, no emai
 - [Tailwind CSS](https://tailwindcss.com) 4 for styling, with a CSS fade-in that respects reduced motion
 - Light/dark mode from a small inline script, [Geist](https://vercel.com/font) fonts
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) static assets for hosting (`wrangler.jsonc`, headers in `public/_headers`)
+- `vercel.json` builds the same site on Vercel while Vercel still serves the domain. Delete it when the Vercel project is retired.
 - [Bun](https://bun.sh) as package manager and script runner (`bun@1.3.11`)
 - [Oxlint](https://oxc.rs) (`.oxlintrc.json`) and [Oxfmt](https://oxc.rs) (`.oxfmtrc.json`) for linting and formatting
 
