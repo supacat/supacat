@@ -1,0 +1,48 @@
+name: check and deploy
+
+# Every pull request and every push to main builds the site, serves dist/ on local workerd and runs
+# the security and behavior suites in Chromium. A push to main then uploads that same dist/ to the
+# Cloudflare Worker "supacat". wrangler.jsonc has no route: the host's Workers route lives in the
+# dashboard, so a deploy never changes which server answers supacat.io.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run format
+      - run: bun run typecheck
+      - run: bun run build
+      - run: bunx playwright-core install --with-deps chromium
+      - name: Serve dist/ on local workerd
+        run: |
+          bunx wrangler dev --port 8787 > "$RUNNER_TEMP/wrangler-dev.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:8787/ && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/wrangler-dev.log"; exit 1
+      - run: node tests/security.mjs http://127.0.0.1:8787
+      - run: node tests/behavior.mjs http://127.0.0.1:8787/
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: bunx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
