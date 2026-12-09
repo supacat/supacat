@@ -1,5 +1,6 @@
 // Behavior checks on one page, in real Chrome:
-//   theme     toggle with the header button, reload, and count frames drawn without the stored theme's class
+//   theme     toggle with the header button, check the page switched, reload, and count frames drawn
+//             without the stored theme's class
 //   storage   localStorage throws and the OS prefers dark: the page still ends dark
 //   reduced   prefers-reduced-motion: opacity of the three reveal wrappers on the first frame
 //   nojs      JavaScript disabled: opacity of the three reveal wrappers
@@ -70,6 +71,10 @@ for (const [pref, clicks, expect] of [
     await page.waitForTimeout(200);
   }
   const stored = await page.evaluate(() => localStorage.getItem("theme"));
+  const appliedBeforeReload = await page.evaluate(
+    t => document.documentElement.classList.contains(t),
+    expect,
+  );
   await page.reload({ waitUntil: "load" });
   await settle(page);
   const probe = await page.evaluate(() => window.__probe);
@@ -77,6 +82,7 @@ for (const [pref, clicks, expect] of [
   const r = {
     stored,
     expect,
+    appliedBeforeReload,
     frames: probe.frames.length,
     framesWithoutExpectedClass: wrong,
     firstFrameClass: probe.frames[0]?.cls,
@@ -84,7 +90,8 @@ for (const [pref, clicks, expect] of [
     settledLabel: probe.frames.at(-1)?.label,
   };
   report.checks[`theme ${pref}->${expect}`] = r;
-  if (stored !== expect || wrong > 0 || r.frames === 0) fail.push(`theme ${pref}->${expect}`);
+  if (stored !== expect || !appliedBeforeReload || wrong > 0 || r.frames === 0)
+    fail.push(`theme ${pref}->${expect}`);
   await ctx.close();
 }
 
