@@ -108,7 +108,8 @@ for (const [pref, clicks, expect] of [
     afterClick,
   };
   checks.storage = r;
-  if (!frames.length || r.framesWithoutDark || !has(afterClick, "light")) fail.push("storage");
+  if (!frames.length || r.framesWithoutDark || !has(afterClick, "light") || has(afterClick, "dark"))
+    fail.push("storage");
   await ctx.close();
 }
 
