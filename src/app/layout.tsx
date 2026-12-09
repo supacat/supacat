@@ -7,13 +7,14 @@ import { Header } from "@/components/header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 
+const TITLE = "Supacat · A startup studio";
 const DESCRIPTION =
-  "We create software to help people because it's fulfilling and we're passionate about it. We believe that's the best reason to do anything.";
+  "Supacat is a startup studio. We create software to help people because it's fulfilling and we're passionate about it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://supacat.io"),
   title: {
-    default: "Supacat",
+    default: TITLE,
     template: "%s | Supacat",
   },
   description: DESCRIPTION,
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     canonical: "https://supacat.io",
   },
   openGraph: {
-    title: "Supacat",
+    title: TITLE,
     description: DESCRIPTION,
     url: "https://supacat.io",
     siteName: "Supacat",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Supacat",
+    title: TITLE,
     description: DESCRIPTION,
     site: "@joulsounet",
     creator: "@joulsounet",
