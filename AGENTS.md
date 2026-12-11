@@ -17,6 +17,7 @@ This file is the only agent handbook for this repository. `CLAUDE.md` just forwa
 - CI is `.github/workflows/checks.yml` ("Checks"). On every pull request and push to `main`, one job runs three steps, Format, Lint and Types, each calling one of those scripts. CI does not run `build`.
 - Before pushing, run `fmt`, `lint` and `check`. There is no full local check and there are no tests.
 - The pre-commit hook formats and lints the staged files only. There is no pre-push hook.
+- Fonts come from npm imports in code; never commit font files.
 - A code, config or workflow comment explains the code in a few words, or is left out. Never quote the owner, cite a decision, a date or a report in a comment.
 
 ## Playbook
