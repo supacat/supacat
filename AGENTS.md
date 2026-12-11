@@ -13,7 +13,7 @@ This file is the only agent handbook for this repository. `CLAUDE.md` just forwa
 
 ## Playbook
 
-The owner decided on 2026-12-11 to follow the Colette playbook strictly. Agents running on GitHub cannot read `~/.colette`, so the rules that bind this repo are written out here.
+Follow the Colette playbook strictly. Agents running on GitHub cannot read `~/.colette`, so the rules that bind this repo are written out here.
 
 - Skills: `~/.colette/skills/colette-<name>/SKILL.md`. Use only these skills; every earlier playbook is retired.
 - Keywords: a prompt from the owner that starts with a keyword and a colon runs that keyword's chain, and stops only where the chain stops. `ok colette:` runs colette-plan (skipped, with the reason, for a decided task), colette-deliver, colette-review and colette-verify. `ok colette team:` runs colette-plan, colette-split with a colette-delegate brief per unit, colette-review on the combined diff and colette-verify at the final head. `ok colette loop:` runs colette-rounds and needs a goal, a check and a budget. `ok colette all in:` runs `ok colette team:`, then `ok colette loop:` on each failing unit, at the BIG or RISKY review tier. The longest match wins. Without the colon, or anywhere but the very start of the owner's own prompt, a keyword is ordinary text. A keyword never widens permissions.
@@ -21,8 +21,9 @@ The owner decided on 2026-12-11 to follow the Colette playbook strictly. Agents 
 - Verified means checked: only colette-verify, run by a checker who did not build the change, at the full tip SHA, ends a job as done. The builder never certifies its own work; with no separate checker the verdict stays PENDING.
 - A PR merges only with the owner's explicit OK for that PR and the full gate passed at its final SHA: (a) every review the tier requires has completed on that SHA, by another model family than the author (Codex for Claude-written code), with no waivers; (b) no P1 is open; (c) colette-verify gave VERIFIED, from a separate checker, with CI green. Its check that the changed flow runs in the real app applies when the change has a user-facing flow; for a docs-only or config-only change, that check goes in the not-run list with that reason. A posted request is not a completed review, and a new commit resets the gate. A draft is marked ready, and a PR is reported ready to merge, only after the gate passes. Merge with `gh pr merge <n> --squash --match-head-commit <full verified SHA>`, never with `--admin` or another bypass.
 - This repo has no CI: until one exists, colette-verify reports "no CI configured" for that part of the gate, never that CI passed.
-- Add no tests of any kind for now, e2e and security included (owner, 2026-12-11: cost and time). CI runs lint and types only. Existing test files stay in the repo and are not run. Where a Colette skill asks for e2e or security tests or scripts (colette-deliver, colette-qa, colette-verify), this rule wins.
+- Add no tests of any kind for now, e2e and security included. CI runs lint and types only. Existing test files stay in the repo and are not run. Where a Colette skill asks for e2e or security tests or scripts (colette-deliver, colette-qa, colette-verify), this rule wins.
 - The tests rule above overrides every test-writing step in the Colette skills (colette-qa, colette-debug, colette-deliver): red proofs and controls are scratch scripts or recordings kept outside the repo, never committed.
+- A code, config or workflow comment explains the code in a few words, or is left out. Never quote the owner, cite a decision, a date or a report in a comment.
 
 ## Scope
 
