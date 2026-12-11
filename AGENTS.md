@@ -9,7 +9,7 @@ This file is the only agent handbook for this repository. `CLAUDE.md` just forwa
 - Once the branch is pushed, open the PR with `gh pr create --base main`: title it like a commit line (`type(scope): summary`), keep the body short (what changed, why, how it was verified), assign it to `joulse` (`--assignee joulse`), and add exactly one label — the Conventional Commit type from the title (`--label feat|fix|chore|refactor|docs|test|style|perf|build|ci|revert`; run `gh label create <type>` first if it is missing; don't use the GitHub defaults `bug`/`enhancement`/`documentation`). Do not request reviewers: `joulse` is the only collaborator and the author, and GitHub rejects the author as a reviewer — request any other collaborator added later.
 - PRs land by squash merge only — merge commits and rebase merges are disabled on GitHub. The squash commit takes the PR title as its subject and the PR body as its message, so title and body are what `main` records. Open the PR ready for review, never as a draft; `joulse` merges, and the head branch is deleted on merge.
 - After a session that pushed commits, run `bun run changelog` — it folds the new Conventional Commits into `CHANGELOG.md` and mirrors them to the Obsidian project note — then commit the result as `docs: update changelog`.
-- Run the checks (`bun run lint`, `bun run typecheck`, `bun run build`) before reporting done.
+- Run format, lint and types (the single commands) before pushing; no full local check suite. The single commands are `bun run format`, `bun run lint` and `bun run typecheck`.
 
 ## Playbook
 
