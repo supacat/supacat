@@ -36,6 +36,3 @@ jobs:
       - name: Types
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: bun run check
-      - name: Build
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: bun run build

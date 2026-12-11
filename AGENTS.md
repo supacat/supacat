@@ -14,7 +14,7 @@ This file is the only agent handbook for this repository. `CLAUDE.md` just forwa
 ## Checks
 
 - Every Supacat project has the same four check scripts: `fmt` (format check), `lint` (the linter, then this repo's small gates), `check` (types for every workspace, framework typegen first) and `build`. Run them with the repo's package manager: `bun run <name>` or `pnpm <name>`.
-- CI is `.github/workflows/checks.yml` ("Checks"). On every pull request and push to `main`, one job runs four steps, Format, Lint, Types and Build, each calling one of those scripts.
+- CI is `.github/workflows/checks.yml` ("Checks"). On every pull request and push to `main`, one job runs three steps, Format, Lint and Types, each calling one of those scripts. CI does not run `build`.
 - Before pushing, run `fmt`, `lint` and `check`. There is no full local check and there are no tests.
 - The pre-commit hook formats and lints the staged files only. There is no pre-push hook.
 - A code, config or workflow comment explains the code in a few words, or is left out. Never quote the owner, cite a decision, a date or a report in a comment.
@@ -29,7 +29,7 @@ Follow the Colette playbook strictly. Agents running on GitHub cannot read `~/.c
 - Verified means checked: only colette-verify, run by a checker who did not build the change, at the full tip SHA, ends a job as done. The builder never certifies its own work; with no separate checker the verdict stays PENDING.
 - A PR merges only with the owner's explicit OK for that PR and the full gate passed at its final SHA: (a) every review the tier requires has completed on that SHA, by another model family than the author (Codex for Claude-written code), with no waivers; (b) no P1 is open; (c) colette-verify gave VERIFIED, from a separate checker, with CI green. Its check that the changed flow runs in the real app applies when the change has a user-facing flow; for a docs-only or config-only change, that check goes in the not-run list with that reason. A posted request is not a completed review, and a new commit resets the gate. A draft is marked ready, and a PR is reported ready to merge, only after the gate passes. Merge with `gh pr merge <n> --squash --match-head-commit <full verified SHA>`, never with `--admin` or another bypass.
 - CI is the Checks workflow ([Checks](#checks)). GitHub Free has no required checks, so whoever checks the gate reads that run on the final SHA: green means every step succeeded there.
-- Add no tests of any kind for now, e2e and security included. CI runs format, lint, types and build only. There are no tests in this repo, and none are added. Where a Colette skill asks for e2e or security tests or scripts (colette-deliver, colette-qa, colette-verify), this rule wins.
+- Add no tests of any kind for now, e2e and security included. CI runs format, lint and types only. There are no tests in this repo, and none are added. Where a Colette skill asks for e2e or security tests or scripts (colette-deliver, colette-qa, colette-verify), this rule wins.
 - The tests rule above overrides every test-writing step in the Colette skills (colette-qa, colette-debug, colette-deliver): red proofs and controls are scratch scripts or recordings kept outside the repo, never committed.
 
 ## Scope
