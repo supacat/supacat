@@ -47,4 +47,4 @@ Run `bun run fmt`, `bun run lint` and `bun run check` before pushing.
 
 ## Conventions
 
-Commits are single-line [Conventional Commits](https://www.conventionalcommits.org) (`type(scope): summary`). There are no git hooks — conventions live in [AGENTS.md](AGENTS.md).
+Commits are single-line [Conventional Commits](https://www.conventionalcommits.org) (`type(scope): summary`). A `pre-commit` hook (`hk.pkl`, installed by `bun install` when [hk](https://hk.jdx.dev) is present: `brew install hk`) formats and lints the staged files; the other conventions live in [AGENTS.md](AGENTS.md).
