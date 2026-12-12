@@ -1,0 +1,21 @@
+amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
+
+// pre-commit formats and lints the staged files.
+
+hooks {
+    ["pre-commit"] {
+        fix = true
+        stash = "git"
+        steps {
+            ["fmt"] {
+                glob = List("**/*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc,css,html,yml,yaml}")
+                check = "node_modules/.bin/oxfmt --check --no-error-on-unmatched-pattern {{ files }}"
+                fix = "node_modules/.bin/oxfmt --no-error-on-unmatched-pattern {{ files }}"
+            }
+            ["lint"] {
+                glob = List("**/*.{ts,tsx,js,jsx,mjs,cjs}")
+                check = "node_modules/.bin/oxlint --no-error-on-unmatched-pattern {{ files }}"
+            }
+        }
+    }
+}

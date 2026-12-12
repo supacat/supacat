@@ -2,16 +2,17 @@
   "name": "supacat",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "fmt": "oxfmt --check .",
     "lint": "oxlint .",
+    "check": "next typegen && tsc --noEmit --emitDeclarationOnly false",
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
     "lint:fix": "oxlint . --fix",
-    "format": "oxfmt --check .",
     "format:fix": "oxfmt --write .",
     "clean": "git clean -xdf .cache .turbo dist node_modules",
-    "typecheck": "tsc --noEmit --emitDeclarationOnly false",
-    "changelog": "bun scripts/changelog.mjs"
+    "changelog": "bun scripts/changelog.mjs",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
