@@ -8,10 +8,10 @@
     "preview": "wrangler dev",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
-    "format": "oxfmt --check .",
+    "fmt": "oxfmt --check .",
     "format:fix": "oxfmt --write .",
     "clean": "git clean -xdf .astro .wrangler dist node_modules",
-    "typecheck": "astro check",
+    "check": "astro check",
     "changelog": "bun scripts/changelog.mjs"
   },
   "dependencies": {
@@ -24,7 +24,6 @@
     "lightningcss": "1.32.0",
     "oxfmt": "^0.60.0",
     "oxlint": "^1.75.0",
-    "playwright-core": "1.65.2",
     "typescript": "6.0.3",
     "wrangler": "4.171.1"
   },
