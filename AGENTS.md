@@ -17,7 +17,7 @@ This file is the only agent handbook for this repository. `CLAUDE.md` just forwa
 - CI is `.github/workflows/checks.yml` ("Checks"). On every pull request and push to `main`, one job runs three steps, Format, Lint and Types, each calling one of those scripts. CI does not run `build`.
 - Before pushing, run `fmt`, `lint` and `check`. There is no full local check and there are no tests.
 - The pre-commit hook formats and lints the staged files only. There is no pre-push hook.
-- Fonts come from Google Fonts at build time, declared in code; never commit font files or link Google at runtime.
+- Fonts come from Google Fonts at build time, declared in code; never commit font files or link Google at runtime. Exceptions until each product's migration: the fonts the OG images load (committed files or a Google request) and the `geist` package.
 - A code, config or workflow comment explains the code in a few words, or is left out. Never quote the owner, cite a decision, a date or a report in a comment.
 
 ## Playbook

@@ -9,8 +9,8 @@ hooks {
         steps {
             ["fmt"] {
                 glob = List("**/*.{ts,tsx,js,jsx,mjs,cjs,json,css}")
-                check = "node_modules/.bin/oxfmt --check {{ files }}"
-                fix = "node_modules/.bin/oxfmt {{ files }}"
+                check = "node_modules/.bin/oxfmt --check --no-error-on-unmatched-pattern {{ files }}"
+                fix = "node_modules/.bin/oxfmt --no-error-on-unmatched-pattern {{ files }}"
             }
             ["lint"] {
                 glob = List("**/*.{ts,tsx,js,jsx,mjs,cjs}")
