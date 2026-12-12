@@ -31,12 +31,12 @@ Then open <http://localhost:3000>.
 | `bun run build`      | Build for production                         |
 | `bun run start`      | Serve the production build                   |
 | `bun run lint`       | Lint with Oxlint (`lint:fix` to autofix)     |
-| `bun run format`     | Check formatting with Oxfmt (`format:fix` to write) |
-| `bun run typecheck`  | Type-check with TypeScript                   |
+| `bun run fmt`        | Check formatting with Oxfmt (`format:fix` to write) |
+| `bun run check`      | Type-check with TypeScript                   |
 | `bun run changelog`  | Fold new commits into `CHANGELOG.md`         |
 | `bun run clean`      | Remove build artifacts and `node_modules`    |
 
-Run `bun run lint`, `bun run typecheck`, and `bun run build` before considering a change done.
+Run `bun run fmt`, `bun run lint` and `bun run check` before pushing.
 
 ## Structure
 
