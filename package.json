@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-fonts.mjs",
     "preview": "wrangler dev",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
@@ -12,10 +12,13 @@
     "format:fix": "oxfmt --write .",
     "clean": "git clean -xdf .astro .wrangler dist node_modules",
     "check": "astro check",
-    "changelog": "bun scripts/changelog.mjs"
+    "changelog": "bun scripts/changelog.mjs",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
     "astro": "7.4.14",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.6.0",
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
