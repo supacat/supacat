@@ -33,7 +33,7 @@ jobs:
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
           green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs?head_sha=$sha&event=push&branch=main&status=success" --jq .total_count)
           [[ "$green" =~ ^[0-9]+$ ]]
-          if (( green > 0 )); then ready=true; else ready=false; echo "::notice::Checks for $sha have not passed yet; its own run deploys it."; fi
+          if (( green > 0 )); then ready=true; else ready=false; echo "::notice::No successful Checks run for $sha; skipping this deploy."; fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "ready=$ready" >> "$GITHUB_OUTPUT"
       - if: steps.target.outputs.ready == 'true'
