@@ -8,9 +8,11 @@ The site is fully static by permanent decision — no database, no auth, no emai
 
 ## Stack
 
-- [Next.js](https://nextjs.org) 16 (App Router) with [React](https://react.dev) 19
-- [Tailwind CSS](https://tailwindcss.com) 4 for styling, [Motion](https://motion.dev) for animation
-- [next-themes](https://github.com/pacocoursey/next-themes) for light/dark mode, [Geist](https://vercel.com/font) fonts, [Lucide](https://lucide.dev) icons
+- [Astro](https://astro.build) 7, built to static HTML with no client-side JavaScript bundle
+- [Tailwind CSS](https://tailwindcss.com) 4 for styling, with a CSS fade-in that respects reduced motion
+- Light/dark mode from a small inline script, [Geist](https://vercel.com/font) Sans and Mono, downloaded from Google Fonts at build by Astro's fonts API (`astro.config.mjs`)
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) static assets for hosting (`wrangler.jsonc`, headers in `public/_headers`)
+- `vercel.json` builds the same site on Vercel while Vercel still serves the domain. Delete it when the Vercel project is retired.
 - [Bun](https://bun.sh) as package manager and script runner (`bun@1.3.11`)
 - [Oxlint](https://oxc.rs) (`.oxlintrc.json`) and [Oxfmt](https://oxc.rs) (`.oxfmtrc.json`) for linting and formatting
 
@@ -21,18 +23,18 @@ bun install
 bun run dev
 ```
 
-Then open <http://localhost:3000>.
+Then open <http://localhost:4321>.
 
 ### Commands
 
 | Command              | Description                                  |
 | -------------------- | -------------------------------------------- |
 | `bun run dev`        | Start the development server                 |
-| `bun run build`      | Build for production                         |
-| `bun run start`      | Serve the production build                   |
+| `bun run build`      | Build the static site into `dist/`           |
+| `bun run preview`    | Serve `dist/` on the local Workers runtime   |
 | `bun run lint`       | Lint with Oxlint (`lint:fix` to autofix)     |
 | `bun run fmt`        | Check formatting with Oxfmt (`format:fix` to write) |
-| `bun run check`      | Type-check with TypeScript                   |
+| `bun run check`      | Type-check with `astro check`                |
 | `bun run changelog`  | Fold new commits into `CHANGELOG.md`         |
 | `bun run clean`      | Remove build artifacts and `node_modules`    |
 
@@ -40,9 +42,12 @@ Run `bun run fmt`, `bun run lint` and `bun run check` before pushing.
 
 ## Structure
 
-- `src/app` — App Router pages, metadata, sitemap, robots, manifest
+- `src/pages` — the home page, the 404 page, sitemap and manifest
+- `src/layouts` — the page shell with all head tags and the theme bootstrap
 - `src/components` — header, footer, sections, link rows, reveal animation, theme toggle
 - `src/styles` — global Tailwind styles
+- `src/lib` — `cn()` for class names (shadcn, `components.json`)
+- `public` — icons, share cards, `robots.txt` and `_headers`
 - `scripts` — changelog generator
 
 ## Conventions

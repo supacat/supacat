@@ -1,0 +1,71 @@
+<button
+  aria-label="Switch to light mode"
+  class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-card-hover hover:text-foreground"
+  type="button"
+>
+  <span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor size-[18px]" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun size-[18px]" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon size-[18px]" aria-hidden="true" style="display:none"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+  </span>
+</button>
+<script is:inline>
+  (() => {
+    const button = document.currentScript.previousElementSibling;
+    const NEXT = { system: "light", light: "dark", dark: "system" };
+    const LABEL = {
+      system: "Switch to light mode",
+      light: "Switch to dark mode",
+      dark: "Switch to system mode",
+    };
+    const ICON = { system: "lucide-monitor", light: "lucide-sun", dark: "lucide-moon" };
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    let theme = read();
+
+    function read() {
+      try {
+        const stored = localStorage.getItem("theme");
+        return Object.hasOwn(NEXT, stored) ? stored : "system";
+      } catch {
+        return "system";
+      }
+    }
+
+    function render() {
+      button.setAttribute("aria-label", LABEL[theme]);
+      for (const icon of button.querySelectorAll("svg")) {
+        icon.style.display = icon.classList.contains(ICON[theme]) ? "" : "none";
+      }
+    }
+
+    function apply() {
+      const resolved = theme === "system" ? (media.matches ? "dark" : "light") : theme;
+      // Colors switch at once instead of animating through hover transitions.
+      const noTransitions = document.createElement("style");
+      noTransitions.textContent = "*,*::before,*::after{transition:none!important}";
+      document.head.append(noTransitions);
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(resolved);
+      document.documentElement.style.colorScheme = resolved;
+      getComputedStyle(document.body);
+      setTimeout(() => noTransitions.remove(), 1);
+      render();
+    }
+
+    button.addEventListener("click", () => {
+      theme = NEXT[theme];
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {}
+      apply();
+    });
+    media.addEventListener("change", () => theme === "system" && apply());
+    addEventListener("storage", (event) => {
+      if (event.key === "theme") {
+        theme = read();
+        apply();
+      }
+    });
+    render();
+  })();
+</script>
