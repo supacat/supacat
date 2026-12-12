@@ -7,6 +7,7 @@ on:
     branches: [main]
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -19,33 +20,41 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      GH_TOKEN: ${{ github.token }}
       WRANGLER_SEND_METRICS: "false"
     steps:
-      # A run for an older commit must not overwrite a newer deploy.
-      - id: fresh
+      # Every run deploys the newest main commit whose Checks passed, so run order doesn't matter.
+      - id: target
+        shell: bash
         run: |
-          main=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
-          echo "latest=$([ "$main" = "$HEAD_SHA" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - if: steps.fresh.outputs.latest == 'true'
+          set -euo pipefail
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs?head_sha=$sha&event=push&branch=main&status=success" --jq .total_count)
+          [[ "$green" =~ ^[0-9]+$ ]]
+          if (( green > 0 )); then ready=true; else ready=false; echo "::notice::Checks for $sha have not passed yet; its own run deploys it."; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+      - if: steps.target.outputs.ready == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.HEAD_SHA }}
+          ref: ${{ steps.target.outputs.sha }}
           persist-credentials: false
-      - if: steps.fresh.outputs.latest == 'true'
+      - if: steps.target.outputs.ready == 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
-      - if: steps.fresh.outputs.latest == 'true'
+      - if: steps.target.outputs.ready == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - if: steps.fresh.outputs.latest == 'true'
+      - if: steps.target.outputs.ready == 'true'
         run: bun install --frozen-lockfile
-      - if: steps.fresh.outputs.latest == 'true'
+      - if: steps.target.outputs.ready == 'true'
         run: bun run build
-      - if: steps.fresh.outputs.latest == 'true'
-        run: bunx wrangler deploy --tag "$HEAD_SHA"
+      - if: steps.target.outputs.ready == 'true'
+        run: bunx wrangler deploy --tag "$SHA"
         env:
+          SHA: ${{ steps.target.outputs.sha }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
