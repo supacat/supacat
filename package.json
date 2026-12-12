@@ -16,6 +16,8 @@
   },
   "dependencies": {
     "astro": "7.4.14",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.6.0",
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {

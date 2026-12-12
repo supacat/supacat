@@ -10,7 +10,7 @@ The site is fully static by permanent decision — no database, no auth, no emai
 
 - [Astro](https://astro.build) 7, built to static HTML with no client-side JavaScript bundle
 - [Tailwind CSS](https://tailwindcss.com) 4 for styling, with a CSS fade-in that respects reduced motion
-- Light/dark mode from a small inline script, [Geist](https://vercel.com/font) fonts
+- Light/dark mode from a small inline script, [Geist](https://vercel.com/font) Sans and Mono, downloaded from Google Fonts at build by Astro's fonts API (`astro.config.mjs`)
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) static assets for hosting (`wrangler.jsonc`, headers in `public/_headers`)
 - `vercel.json` builds the same site on Vercel while Vercel still serves the domain. Delete it when the Vercel project is retired.
 - [Bun](https://bun.sh) as package manager and script runner (`bun@1.3.11`)
@@ -46,7 +46,7 @@ Run `bun run lint`, `bun run typecheck`, and `bun run build` before considering 
 - `src/layouts` — the page shell with all head tags and the theme bootstrap
 - `src/components` — header, footer, sections, link rows, reveal animation, theme toggle
 - `src/styles` — global Tailwind styles
-- `src/assets/fonts` — Geist Sans and Mono variable fonts, with their SIL Open Font License
+- `src/lib` — `cn()` for class names (shadcn, `components.json`)
 - `public` — icons, share cards, `robots.txt` and `_headers`
 - `scripts` — changelog generator
 

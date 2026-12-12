@@ -1,6 +1,5 @@
 ---
-import geistMono from "../assets/fonts/GeistMono-Variable.woff2?url";
-import geistSans from "../assets/fonts/Geist-Variable.woff2?url";
+import { Font } from "astro:assets";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/globals.css";
@@ -36,8 +35,8 @@ const DESCRIPTION =
         document.documentElement.style.colorScheme = resolved;
       }
     </script>
-    <link rel="preload" href={geistMono} as="font" crossorigin type="font/woff2" />
-    <link rel="preload" href={geistSans} as="font" crossorigin type="font/woff2" />
+    <Font cssVariable="--font-geist-mono" preload />
+    <Font cssVariable="--font-geist-sans" preload />
     <link rel="preload" as="image" href="/supacat.svg" />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{TITLE}</title>
