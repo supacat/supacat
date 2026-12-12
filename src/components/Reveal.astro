@@ -1,0 +1,9 @@
+---
+interface Props {
+  index?: number;
+}
+
+const { index = 0 } = Astro.props;
+---
+
+<div class="reveal" style={`--reveal-index:${index}`}><slot /></div>
