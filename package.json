@@ -8,11 +8,12 @@
     "preview": "wrangler dev",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
-    "format": "oxfmt --check .",
+    "fmt": "oxfmt --check .",
     "format:fix": "oxfmt --write .",
     "clean": "git clean -xdf .astro .wrangler dist node_modules",
-    "typecheck": "astro check",
-    "changelog": "bun scripts/changelog.mjs"
+    "check": "astro check",
+    "changelog": "bun scripts/changelog.mjs",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
     "astro": "7.4.14",

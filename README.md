@@ -33,12 +33,12 @@ Then open <http://localhost:4321>.
 | `bun run build`      | Build the static site into `dist/`           |
 | `bun run preview`    | Serve `dist/` on the local Workers runtime   |
 | `bun run lint`       | Lint with Oxlint (`lint:fix` to autofix)     |
-| `bun run format`     | Check formatting with Oxfmt (`format:fix` to write) |
-| `bun run typecheck`  | Type-check with `astro check`                |
+| `bun run fmt`        | Check formatting with Oxfmt (`format:fix` to write) |
+| `bun run check`      | Type-check with `astro check`                |
 | `bun run changelog`  | Fold new commits into `CHANGELOG.md`         |
 | `bun run clean`      | Remove build artifacts and `node_modules`    |
 
-Run `bun run lint`, `bun run typecheck`, and `bun run build` before considering a change done.
+Run `bun run fmt`, `bun run lint` and `bun run check` before pushing.
 
 ## Structure
 
@@ -52,4 +52,4 @@ Run `bun run lint`, `bun run typecheck`, and `bun run build` before considering 
 
 ## Conventions
 
-Commits are single-line [Conventional Commits](https://www.conventionalcommits.org) (`type(scope): summary`). There are no git hooks — conventions live in [AGENTS.md](AGENTS.md).
+Commits are single-line [Conventional Commits](https://www.conventionalcommits.org) (`type(scope): summary`). A `pre-commit` hook (`hk.pkl`, installed by `bun install` when [hk](https://hk.jdx.dev) is present: `brew install hk`) formats and lints the staged files; the other conventions live in [AGENTS.md](AGENTS.md).
