@@ -10,22 +10,23 @@ permissions:
   actions: read
   contents: read
 
-concurrency:
-  group: deploy
-  cancel-in-progress: false
-
 jobs:
   deploy:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    # Job-level, so a skipped run never takes the place of a queued deploy.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      GH_TOKEN: ${{ github.token }}
       WRANGLER_SEND_METRICS: "false"
     steps:
-      # Every run deploys the newest main commit whose Checks passed, so run order doesn't matter.
+      # Deploys the current head of main once its Checks have passed; a run for an older commit deploys it too.
       - id: target
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
