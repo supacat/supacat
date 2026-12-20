@@ -40,6 +40,7 @@ entries are generated from Conventional Commit messages.
 - follow the Colette playbook; CI runs lint and types only (#8)
 - **agents:** reviews of record run on the PR, not locally (#10)
 - **changelog:** record the redesign
+- **changelog:** record the pause fix
 
 ### Maintenance
 
@@ -65,5 +66,6 @@ entries are generated from Conventional Commit messages.
 - **ui:** describe audits beyond automation
 - **copy:** add a prompt above the contact links
 - **stage:** freeze the particles while motion is paused
+- **a11y:** mute inactive project titles instead of fading them
 
-<!-- changelog:last-commit e7ebb0a3cccd959283fd81897e3285b669961af8 -->
+<!-- changelog:last-commit c3cf31707c07ed750244b68794c9930af937d619 -->
