@@ -92,9 +92,11 @@ const sites = projects.map(({ id, href }) => ({
   addEventListener(
     "scroll",
     () => {
-      const link = document.querySelector<HTMLElement>(
-        "[data-preview]:hover, [data-preview]:focus-visible",
-      );
+      const link =
+        document.querySelector<HTMLElement>("[data-preview]:hover") ??
+        (card.hasAttribute("data-open")
+          ? document.querySelector<HTMLElement>("[data-preview]:focus-visible")
+          : null);
       if (link) open(link);
       else close();
     },
