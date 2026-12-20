@@ -11,7 +11,7 @@ The site is fully static by permanent decision — no database, no auth, no emai
 - [Astro](https://astro.build) 7, built to static HTML
 - [Tailwind CSS](https://tailwindcss.com) 4 for styling
 - [vgpu](https://vgpu.sh) for the particles on the home page (`src/stage`). Browsers without WebGPU, and visitors who prefer reduced motion, get a still image drawn on a 2D canvas
-- Light/dark mode from a small inline script, [Geist](https://vercel.com/font) Sans and Mono, downloaded from Google Fonts at build by Astro's fonts API (`astro.config.mjs`)
+- Light/dark mode from a small inline script, [Inter](https://rsms.me/inter/), downloaded from Google Fonts at build by Astro's fonts API (`astro.config.mjs`)
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) static assets for hosting (`wrangler.jsonc`, headers in `public/_headers`)
 - `vercel.json` builds the same site on Vercel while Vercel still serves the domain. Delete it when the Vercel project is retired.
 - [Bun](https://bun.sh) as package manager and script runner (`bun@1.3.11`)

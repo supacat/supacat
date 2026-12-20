@@ -8,28 +8,10 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Geist",
-      cssVariable: "--font-geist-sans",
+      name: "Inter",
+      cssVariable: "--font-inter",
       weights: ["100 900"],
       styles: ["normal"],
-    },
-    {
-      provider: fontProviders.google(),
-      name: "Geist Mono",
-      cssVariable: "--font-geist-mono",
-      weights: ["100 900"],
-      styles: ["normal"],
-      fallbacks: [
-        "ui-monospace",
-        "SFMono-Regular",
-        "Roboto Mono",
-        "Menlo",
-        "Monaco",
-        "Liberation Mono",
-        "DejaVu Sans Mono",
-        "Courier New",
-        "monospace",
-      ],
     },
   ],
   vite: {
