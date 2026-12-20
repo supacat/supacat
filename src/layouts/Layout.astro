@@ -1,7 +1,5 @@
 ---
 import { Font } from "astro:assets";
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
 import "../styles/globals.css";
 
 interface Props {
@@ -77,12 +75,6 @@ const DESCRIPTION =
     <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" type="image/png" />
   </head>
   <body class="flex min-h-svh flex-col">
-    <main
-      class="mx-auto flex w-full max-w-[692px] flex-1 flex-col gap-12 overflow-x-hidden px-6 pt-12 pb-2 sm:pt-16 md:overflow-x-visible md:pt-20"
-    >
-      <Header />
-      <slot />
-    </main>
-    <Footer />
+    <slot />
   </body>
 </html>

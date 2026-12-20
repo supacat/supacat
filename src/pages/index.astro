@@ -1,83 +1,66 @@
 ---
-import LinkRow from "../components/LinkRow.astro";
-import Reveal from "../components/Reveal.astro";
-import Section from "../components/Section.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 import Layout from "../layouts/Layout.astro";
+import { projects } from "../lib/projects";
 ---
 
 <Layout>
-  <div class="flex flex-col gap-16 sm:gap-24">
-    <Reveal index={0}>
-      <div class="flex flex-col gap-6">
-        <div class="flex flex-col gap-1">
-          <h1 class="text-lg font-medium text-balance text-foreground">Supacat</h1>
-          <p class="text-sm text-muted-foreground">A startup studio.</p>
-        </div>
-        <p class="leading-relaxed text-pretty text-foreground">
-          We create software to help people because it's fulfilling and we're passionate about it.
-          We believe that's the best reason to do anything.
-        </p>
+  <main class="relative flex flex-1 flex-col lg:min-h-svh">
+    <div
+      class="stage sticky top-0 z-10 flex h-[40svh] flex-col bg-background lg:static lg:z-auto lg:h-auto lg:min-h-80 lg:flex-1 lg:bg-transparent"
+    >
+      <canvas aria-hidden="true" class="pointer-events-none absolute inset-0 size-full" data-stage
+      ></canvas>
+      <canvas
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 size-full"
+        data-still
+        hidden></canvas>
+      <Header />
+      <div class="relative flex min-h-0 flex-1 px-6 pb-8 lg:px-[12vw] lg:pt-6 lg:pb-16">
+        <h1 class="word flex flex-1 items-center justify-center font-bold" data-word>Supacat</h1>
       </div>
-    </Reveal>
+    </div>
 
-    <Reveal index={1}>
-      <Section heading="Projects">
-        <ul>
-          <LinkRow
-            description="Professional headshots from your own photos"
-            href="https://www.mystudios.ai"
-            title="MyStudios"
-          />
-          <LinkRow
-            description="Browse tools for makers by category"
-            href="https://neeed.directory"
-            title="Neeed Directory"
-          />
-          <LinkRow
-            description="Commit to one goal with no days off"
-            href="https://www.uselockin.app"
-            title="Lock In"
-          />
-          <LinkRow
-            description="Discover and share Apple Shortcuts"
-            href="https://www.shortcutly.com"
-            title="Shortcutly"
-          />
-          <LinkRow
-            description="New products picked by hand every Monday"
-            href="https://sundayclub.so"
-            title="Sunday Club"
-          />
-          <LinkRow
-            description="A shared gift list so nothing is given twice"
-            href="https://www.getwyw.co"
-            title="Get What You Want"
-          />
-          <LinkRow
-            description="Private issue triage for indie developers"
-            href="https://papercuts.so"
-            title="Papercuts"
-          />
-          <LinkRow
-            description="Apps worth installing on a new Mac"
-            href="https://whatshouldiinstall.com"
-            title="What Should I Install"
-          />
+    <div
+      class="relative grid gap-12 px-6 pt-8 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:px-10 lg:pt-0"
+    >
+      <div class="flex max-w-sm flex-col items-start gap-5 lg:max-w-none">
+        <p class="text-pretty text-muted-foreground">
+          <span class="text-foreground">Supacat is a startup studio.</span> We create software to help
+          people because it's fulfilling and we're passionate about it. We believe that's the best reason
+          to do anything.
+        </p>
+        <a class="contact press" href="mailto:julien@supacat.io">Get in touch</a>
+      </div>
+      <nav aria-label="Projects">
+        <ul class="projects grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3" data-projects>
+          {
+            projects.map(({ title, description, href, color }) => (
+              <li>
+                <a
+                  class="flex h-full flex-col border-t py-3"
+                  data-color={color}
+                  data-title={title}
+                  href={href}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <span class="font-medium">{title}</span>
+                  <span class="text-sm text-muted-foreground">{description}</span>
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
-      </Section>
-    </Reveal>
-
-    <Reveal index={2}>
-      <Section heading="Connect">
-        <ul>
-          <LinkRow
-            description="Official Supacat merchandise and apparel"
-            href="https://merch.supacat.io"
-            title="Merch"
-          />
-          <LinkRow description="julien@supacat.io" href="mailto:julien@supacat.io" title="Get in touch" />
-        </ul>
-      </Section>
-    </Reveal>
-  </div>
+      </nav>
+    </div>
+    <Footer />
+  </main>
 </Layout>
+
+<script>
+  import "../stage/stage";
+</script>

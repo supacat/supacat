@@ -19,11 +19,14 @@
     "astro": "7.4.14",
     "clsx": "2.1.1",
     "tailwind-merge": "3.6.0",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.3.3",
+    "vgpu": "0.6.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@tailwindcss/vite": "4.3.3",
+    "@vgpu/wgsl": "0.6.0",
+    "@webgpu/types": "^0.1.74",
     "lightningcss": "1.32.0",
     "oxfmt": "^0.60.0",
     "oxlint": "^1.75.0",

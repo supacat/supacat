@@ -1,4 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
+import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite";
 import { defineConfig, fontProviders } from "astro/config";
 import { browserslistToTargets } from "lightningcss";
 
@@ -32,7 +33,7 @@ export default defineConfig({
     },
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), wgslVitePlugin({ minify: true })],
     css: {
       transformer: "lightningcss",
       lightningcss: {

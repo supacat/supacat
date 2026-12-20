@@ -2,17 +2,9 @@
 import ModeToggle from "./ModeToggle.astro";
 ---
 
-<header class="-mr-2 flex items-center justify-between">
-  <a class="inline-flex items-center text-foreground no-underline" href="/">
-    <img
-      alt="Supacat"
-      class="size-6"
-      decoding="async"
-      height="24"
-      loading="eager"
-      src="/supacat.svg"
-      width="24"
-    />
+<header class="relative flex items-center justify-between px-6 pt-5 lg:px-10 lg:pt-8">
+  <a href="/">
+    <img alt="Supacat" class="size-7" decoding="async" height="28" src="/supacat.svg" width="28" />
   </a>
   <ModeToggle />
 </header>
