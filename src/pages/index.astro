@@ -6,9 +6,9 @@ import { projects } from "../lib/projects";
 ---
 
 <Layout>
-  <main class="relative flex flex-1 flex-col lg:min-h-svh">
+  <main class="relative flex flex-1 flex-col">
     <div
-      class="stage sticky top-0 z-10 flex h-[40svh] flex-col bg-background lg:static lg:z-auto lg:h-auto lg:min-h-80 lg:flex-1 lg:bg-transparent"
+      class="stage sticky top-0 z-10 flex h-[40svh] flex-col bg-background lg:h-[46svh]"
     >
       <canvas aria-hidden="true" class="pointer-events-none absolute inset-0 size-full" data-stage
       ></canvas>
@@ -18,37 +18,38 @@ import { projects } from "../lib/projects";
         data-still
         hidden></canvas>
       <Header />
-      <div class="relative flex min-h-0 flex-1 px-6 pb-8 lg:px-[12vw] lg:pt-6 lg:pb-16">
+      <div class="relative flex min-h-0 flex-1 px-6 pb-8 lg:px-[12vw]">
         <h1 class="word flex flex-1 items-center justify-center font-bold" data-word>Supacat</h1>
       </div>
     </div>
 
     <div
-      class="relative grid gap-12 px-6 pt-8 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:px-10 lg:pt-0"
+      class="relative grid gap-12 px-6 pt-8 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-10"
     >
-      <div class="flex max-w-sm flex-col items-start gap-5 lg:max-w-none">
+      <div class="flex max-w-sm flex-col items-start gap-4">
         <p class="text-pretty text-muted-foreground">
           <span class="text-foreground">Supacat is a startup studio.</span> We create software to help
           people because it's fulfilling and we're passionate about it. We believe that's the best reason
           to do anything.
         </p>
-        <a class="contact press" href="mailto:julien@supacat.io">Get in touch</a>
+        <a class="text-link" href="mailto:julien@supacat.io">Get in touch</a>
       </div>
       <nav aria-label="Projects">
-        <ul class="projects grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3" data-projects>
+        <ul class="projects -my-2 max-w-sm" data-projects>
           {
-            projects.map(({ title, description, href, color }) => (
+            projects.map(({ id, title, description, href, color }) => (
               <li>
                 <a
-                  class="flex h-full flex-col border-t py-3"
+                  class="flex flex-col py-2"
                   data-color={color}
+                  data-preview={id}
                   data-title={title}
                   href={href}
                   rel="noopener"
                   target="_blank"
                 >
                   <span class="font-medium">{title}</span>
-                  <span class="text-sm text-muted-foreground">{description}</span>
+                  <span class="text-muted-foreground">{description}</span>
                   <span class="sr-only">(opens in new tab)</span>
                 </a>
               </li>

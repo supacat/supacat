@@ -1,0 +1,103 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { projects } from "../lib/projects";
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>("../assets/previews/*.png", {
+  eager: true,
+});
+const sites = projects.map(({ id, href }) => ({
+  id,
+  host: new URL(href).hostname.replace("www.", ""),
+  screenshot: screenshots[`../assets/previews/${id}.png`].default,
+}));
+---
+
+<div aria-hidden="true" class="site-preview" data-site-preview>
+  <div class="site-preview-bar">
+    <i></i><i></i><i></i>
+    <div class="site-preview-address">
+      {sites.map(({ id, host }) => <span data-site={id}>{host}</span>)}
+    </div>
+  </div>
+  <div class="site-preview-page">
+    {
+      sites.map(({ id, screenshot }) => (
+        <Image alt="" data-site={id} loading="lazy" src={screenshot} width={560} />
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  // One browser window shared by every link with data-preview. It opens above a link in a sentence,
+  // and beside a row in a list, so it never covers the other rows.
+  const card = document.querySelector<HTMLElement>("[data-site-preview]")!;
+  const MARGIN = 12;
+  let closing = 0;
+
+  function open(link: HTMLElement) {
+    clearTimeout(closing);
+    for (const part of card.querySelectorAll<HTMLElement>("[data-site]")) {
+      part.toggleAttribute("data-active", part.dataset.site === link.dataset.preview);
+    }
+    const { offsetWidth: width, offsetHeight: height } = card;
+    const box = link.getBoundingClientRect();
+    let x = box.left + box.width / 2 - width / 2;
+    let y = box.top - height - 8;
+    let origin = "bottom";
+    const list = link.closest("ul");
+    if (list) {
+      x = box.right + MARGIN;
+      y = Math.max(box.top + box.height / 2 - height / 2, list.getBoundingClientRect().top);
+      origin = "left";
+    } else if (y < MARGIN) {
+      y = box.bottom + 8;
+      origin = "top";
+    }
+    const clamp = (value: number, max: number) => Math.max(MARGIN, Math.min(value, max - MARGIN));
+    // The window appears in place, then travels while it stays open.
+    const travels = card.hasAttribute("data-open");
+    if (!travels) card.style.transitionProperty = "none";
+    card.style.transformOrigin = origin;
+    card.style.translate = `${Math.round(clamp(x, innerWidth - width))}px ${Math.round(clamp(y, innerHeight - height))}px`;
+    if (!travels) {
+      card.getBoundingClientRect();
+      card.style.transitionProperty = "";
+    }
+    card.toggleAttribute("data-open", true);
+  }
+
+  const close = () => {
+    clearTimeout(closing);
+    card.removeAttribute("data-open");
+  };
+  const linkOf = (event: Event) => (event.target as Element).closest<HTMLElement>("[data-preview]");
+
+  document.addEventListener("pointerover", event => {
+    const link = linkOf(event);
+    if (link && event.pointerType !== "touch") open(link);
+  });
+  document.addEventListener("pointerout", event => {
+    // Waits a moment, so the window can travel to a neighbouring link.
+    if (linkOf(event)) closing = window.setTimeout(close, 120);
+  });
+  document.addEventListener("focusin", event => {
+    const link = linkOf(event);
+    if (link?.matches(":focus-visible")) open(link);
+  });
+  document.addEventListener("focusout", close);
+  document.addEventListener("keydown", event => event.key === "Escape" && close());
+  // The browser sends no new hover event when a scroll ends on a link, so this looks it up.
+  addEventListener(
+    "scroll",
+    () => {
+      const link = document.querySelector<HTMLElement>(
+        "[data-preview]:hover, [data-preview]:focus-visible",
+      );
+      if (link) open(link);
+      else close();
+    },
+    { passive: true },
+  );
+</script>

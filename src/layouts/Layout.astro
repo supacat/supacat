@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import SitePreview from "../components/SitePreview.astro";
 import "../styles/globals.css";
 
 interface Props {
@@ -76,5 +77,6 @@ const DESCRIPTION =
   </head>
   <body class="flex min-h-svh flex-col">
     <slot />
+    <SitePreview />
   </body>
 </html>
