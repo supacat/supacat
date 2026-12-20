@@ -39,6 +39,7 @@ entries are generated from Conventional Commit messages.
 - add squash-only merge rules to the agent handbook
 - follow the Colette playbook; CI runs lint and types only (#8)
 - **agents:** reviews of record run on the PR, not locally (#10)
+- **changelog:** record the redesign
 
 ### Maintenance
 
@@ -63,5 +64,6 @@ entries are generated from Conventional Commit messages.
 - **ui:** reword the workflow offer
 - **ui:** describe audits beyond automation
 - **copy:** add a prompt above the contact links
+- **stage:** freeze the particles while motion is paused
 
-<!-- changelog:last-commit e3f3f5e6508919da28f5eebd5989060bb20c6f30 -->
+<!-- changelog:last-commit e7ebb0a3cccd959283fd81897e3285b669961af8 -->
