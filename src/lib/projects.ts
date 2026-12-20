@@ -11,7 +11,7 @@ export const projects: {
 }[] = [
   {
     id: "mystudios",
-    title: "MyStudios",
+    title: "My Studios",
     description: "Professional headshots from your own photos",
     href: "https://www.mystudios.ai",
   },
