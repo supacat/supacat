@@ -125,11 +125,12 @@
 
 .projects {
   & a > span {
-    transition: opacity 0.15s ease-out;
+    transition: color 0.15s ease-out;
   }
 
-  &:has([data-current]) a:not([data-current]) > span {
-    opacity: 0.45;
+  /* Muted, not faded, so the text keeps its contrast. */
+  &:has([data-current]) a:not([data-current]) > span:first-child {
+    color: var(--muted-foreground);
   }
 }
 
