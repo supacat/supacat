@@ -70,7 +70,7 @@ export async function startParticles(canvas: HTMLCanvasElement, options: Options
       const blend = 1 - Math.exp(-delta * 6);
       color = color.map((value, i) => value + (target[i] - value) * blend) as unknown as Rgb;
       opacity += (0.8 - opacity) * (1 - Math.exp(-delta * 3));
-      simulate.set({ params: { delta, time } });
+      simulate.set({ params: { delta: paused ? 0 : delta, time } });
       dots.set({
         view: { color: [...color, opacity], size: [canvas.clientWidth, canvas.clientHeight], time },
       });
