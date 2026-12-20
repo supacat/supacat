@@ -2,7 +2,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const fontFamilies = ["Geist", "Geist Mono"];
+const fontFamilies = ["Inter"];
 const distDir = resolve(process.cwd(), "dist");
 const fontDir = resolve(distDir, "_astro/fonts");
 let html;

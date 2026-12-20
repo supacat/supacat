@@ -1,8 +1,9 @@
 <footer
-  class="mx-auto flex w-full max-w-[692px] items-center justify-between gap-4 px-6 pt-14 pb-12 sm:pb-16 md:pb-20"
+  class="relative flex min-h-17 items-center justify-between gap-4 px-6 pb-8 text-sm text-muted-foreground lg:px-10"
 >
-  <span class="font-mono text-xs text-muted-foreground tabular-nums">
-    {new Date().getFullYear()}
-  </span>
-  <span class="text-xs text-muted-foreground">We build software because we care.</span>
+  <span>© {new Date().getFullYear()} Supacat</span>
+  <button aria-pressed="false" class="pause press" data-pause hidden type="button">
+    <span class="pause-label">Pause motion</span>
+    <span class="play-label">Play motion</span>
+  </button>
 </footer>

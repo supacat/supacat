@@ -1,7 +1,6 @@
 ---
 import { Font } from "astro:assets";
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
+import SitePreview from "../components/SitePreview.astro";
 import "../styles/globals.css";
 
 interface Props {
@@ -35,8 +34,7 @@ const DESCRIPTION =
         document.documentElement.style.colorScheme = resolved;
       }
     </script>
-    <Font cssVariable="--font-geist-mono" preload />
-    <Font cssVariable="--font-geist-sans" preload />
+    <Font cssVariable="--font-inter" preload />
     <link rel="preload" as="image" href="/supacat.svg" />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{TITLE}</title>
@@ -77,12 +75,7 @@ const DESCRIPTION =
     <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" type="image/png" />
   </head>
   <body class="flex min-h-svh flex-col">
-    <main
-      class="mx-auto flex w-full max-w-[692px] flex-1 flex-col gap-12 overflow-x-hidden px-6 pt-12 pb-2 sm:pt-16 md:overflow-x-visible md:pt-20"
-    >
-      <Header />
-      <slot />
-    </main>
-    <Footer />
+    <slot />
+    <SitePreview />
   </body>
 </html>

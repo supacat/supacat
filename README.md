@@ -1,6 +1,6 @@
 # Supacat
 
-[supacat.io](https://supacat.io) — the marketing site for Supacat, a startup studio. A single page introducing the studio and linking out to its projects (MyStudios, Neeed Directory, Lock In, Shortcutly, Sunday Club, Get What You Want, Papercuts, What Should I Install), merch, and contact.
+[supacat.io](https://supacat.io) — the marketing site for Supacat, a startup studio. A single page introducing the studio and linking out to its projects (My Studios, Neeed Directory, Lock In, Shortcutly, Sunday Club, Get What You Want, Papercuts, What Should I Install), merch, and contact.
 
 ## Static by design
 
@@ -8,9 +8,10 @@ The site is fully static by permanent decision — no database, no auth, no emai
 
 ## Stack
 
-- [Astro](https://astro.build) 7, built to static HTML with no client-side JavaScript bundle
-- [Tailwind CSS](https://tailwindcss.com) 4 for styling, with a CSS fade-in that respects reduced motion
-- Light/dark mode from a small inline script, [Geist](https://vercel.com/font) Sans and Mono, downloaded from Google Fonts at build by Astro's fonts API (`astro.config.mjs`)
+- [Astro](https://astro.build) 7, built to static HTML
+- [Tailwind CSS](https://tailwindcss.com) 4 for styling
+- [vgpu](https://vgpu.sh) for the particles on the home page (`src/stage`). Browsers without WebGPU, and visitors who prefer reduced motion, get a still image drawn on a 2D canvas
+- Light/dark mode from a small inline script, [Inter](https://rsms.me/inter/), downloaded from Google Fonts at build by Astro's fonts API (`astro.config.mjs`)
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) static assets for hosting (`wrangler.jsonc`, headers in `public/_headers`)
 - `vercel.json` builds the same site on Vercel while Vercel still serves the domain. Delete it when the Vercel project is retired.
 - [Bun](https://bun.sh) as package manager and script runner (`bun@1.3.11`)
@@ -44,7 +45,9 @@ Run `bun run fmt`, `bun run lint` and `bun run check` before pushing.
 
 - `src/pages` — the home page, the 404 page, sitemap and manifest
 - `src/layouts` — the page shell with all head tags and the theme bootstrap
-- `src/components` — header, footer, sections, link rows, reveal animation, theme toggle
+- `src/components` — header, footer, theme toggle, the browser window that previews a project
+- `src/stage` — the particle wordmark: letter sampling, simulation and drawing shaders, and the link between the project list and the stage
+- `src/lib/projects.ts` — the project list; each project needs a 1280×800 screenshot in `src/assets/previews`
 - `src/styles` — global Tailwind styles
 - `src/lib` — `cn()` for class names (shadcn, `components.json`)
 - `public` — icons, share cards, `robots.txt` and `_headers`
