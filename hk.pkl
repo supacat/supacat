@@ -9,12 +9,12 @@ hooks {
         steps {
             ["fmt"] {
                 glob = List("**/*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc,css,html,yml,yaml}")
-                check = "node_modules/.bin/oxfmt --check --no-error-on-unmatched-pattern {{ files }}"
-                fix = "node_modules/.bin/oxfmt --no-error-on-unmatched-pattern {{ files }}"
+                check = "node_modules/.bin/vp fmt --check --no-error-on-unmatched-pattern {{ files }}"
+                fix = "node_modules/.bin/vp fmt --no-error-on-unmatched-pattern {{ files }}"
             }
             ["lint"] {
                 glob = List("**/*.{ts,tsx,js,jsx,mjs,cjs}")
-                check = "node_modules/.bin/oxlint --no-error-on-unmatched-pattern {{ files }}"
+                check = "node_modules/.bin/vp lint --no-error-on-unmatched-pattern {{ files }}"
             }
         }
     }

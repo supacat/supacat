@@ -15,7 +15,7 @@ The site is fully static by permanent decision — no database, no auth, no emai
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) static assets for hosting (`wrangler.jsonc`, headers in `public/_headers`)
 - `vercel.json` builds the same site on Vercel while Vercel still serves the domain. Delete it when the Vercel project is retired.
 - [Bun](https://bun.sh) as package manager and script runner (`bun@1.3.11`)
-- [Oxlint](https://oxc.rs) (`.oxlintrc.json`) and [Oxfmt](https://oxc.rs) (`.oxfmtrc.json`) for linting and formatting
+- [Vite+](https://viteplus.dev) for linting and formatting (`vite.config.ts`), and for the Vite that Astro runs on (`overrides` in `package.json`; raise it together with `vite-plus`)
 
 ## Development
 
@@ -33,8 +33,8 @@ Then open <http://localhost:4321>.
 | `bun run dev`        | Start the development server                 |
 | `bun run build`      | Build the static site into `dist/`           |
 | `bun run preview`    | Serve `dist/` on the local Workers runtime   |
-| `bun run lint`       | Lint with Oxlint (`lint:fix` to autofix)     |
-| `bun run fmt`        | Check formatting with Oxfmt (`format:fix` to write) |
+| `bun run lint`       | Lint with Vite+ (`lint:fix` to autofix)      |
+| `bun run fmt`        | Check formatting with Vite+ (`format:fix` to write) |
 | `bun run check`      | Type-check with `astro check`                |
 | `bun run changelog`  | Fold new commits into `CHANGELOG.md`         |
 | `bun run clean`      | Remove build artifacts and `node_modules`    |
