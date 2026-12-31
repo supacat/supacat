@@ -38,18 +38,18 @@ Then open <http://localhost:4321>.
 | `bun run changelog`  | Fold new commits into `CHANGELOG.md`         |
 | `bun run clean`      | Remove build artifacts and `node_modules`    |
 
-Run `bun run fmt`, `bun run lint` and `bun run check` before pushing.
+Run `bun run fmt`, `bun run lint`, and `bun run check` before pushing.
 
 ## Structure
 
-- `src/pages`: the home page, the 404 page, sitemap and manifest
+- `src/pages`: the home page, the 404 page, sitemap, and manifest
 - `src/layouts`: the page shell with all head tags and the theme bootstrap
 - `src/components`: header, footer, theme toggle, the browser window that previews a project
 - `src/stage`: the particle wordmark, with letter sampling, simulation and drawing shaders, and the link between the project list and the stage
 - `src/lib/projects.ts`: the project list; each project needs a 1280×800 screenshot in `src/assets/previews`
 - `src/styles`: global Tailwind styles
 - `src/lib`: `cn()` for class names (shadcn, `components.json`)
-- `public`: icons, share cards, `robots.txt` and `_headers`
+- `public`: icons, share cards, `robots.txt`, and `_headers`
 - `scripts`: changelog generator, font check after a build, git hook setup
 
 ## Conventions
