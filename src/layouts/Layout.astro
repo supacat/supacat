@@ -36,7 +36,6 @@ const DESCRIPTION =
     </script>
     <Font cssVariable="--font-inter" preload />
     <link rel="preload" as="image" href="/supacat.svg" />
-    {noindex && <meta name="robots" content="noindex" />}
     <title>{TITLE}</title>
     <meta name="description" content={DESCRIPTION} />
     <link rel="author" href="https://supacat.io" />
@@ -45,11 +44,19 @@ const DESCRIPTION =
     <meta name="keywords" content="software,startup,studio,products" />
     <meta name="creator" content="Supacat" />
     <meta name="publisher" content="Supacat" />
-    <meta name="robots" content="index, follow" />
-    <meta
-      name="googlebot"
-      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
-    />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <meta name="robots" content="index, follow" />
+          <meta
+            name="googlebot"
+            content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+          />
+        </>
+      )
+    }
     <link rel="canonical" href="https://supacat.io" />
     <meta property="og:title" content={TITLE} />
     <meta property="og:description" content={DESCRIPTION} />
